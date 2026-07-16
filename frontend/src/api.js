@@ -1,9 +1,12 @@
 import axios from 'axios'
 
-// Direct IP to backend
+// Use VM IP with port 5000 (backend)
 const api = axios.create({
   baseURL: 'http://10.0.3.244:5000/api',
-  timeout: 60000
+  timeout: 300000, // 5 minutes
+  headers: {
+    'Content-Type': 'application/json'
+  }
 })
 
 export function setAuthToken(token) {
